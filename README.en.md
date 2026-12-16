@@ -1,8 +1,8 @@
-# FlowX Website
+# Utter Website
 
-[简体中文](README.md) · [FlowX project](https://github.com/AIpRoBuilder/FlowX) · [Documentation](https://github.com/AIpRoBuilder/FlowX#readme)
+[简体中文](README.md) · [Utter project](https://github.com/AIpRoBuilder/Utter) · [Documentation](https://github.com/AIpRoBuilder/Utter#readme)
 
-This is the static introduction website for FlowX. FlowX helps AI agents build, invoke, interact with, and evolve **Agent Capabilities**—reusable, executable workflows with explicit steps, automated checks, versioned artifacts, and a local interactive runtime exposed via MCP (23 tools), Python SDK, and A2A. This repository contains the website only, not the FlowX engine or MCP server.
+This is the static introduction website for Utter. **Utter it. It runs.** Utter turns a request into a running workflow line that learns and reuses what works—reusable, executable workflows with explicit steps, automated checks, versioned artifacts, and a local interactive runtime exposed via MCP (23 tools), Python SDK, and A2A. This repository contains the website only, not the Utter engine or MCP server.
 
 ## Local preview
 
@@ -20,16 +20,16 @@ The default host port is 8080. The site consists of English and Chinese homepage
 
 ## Search and sharing
 
-The canonical site is <https://www.flow-x.work/>. Every English and Chinese page includes canonical and language-alternate links, social sharing metadata, and structured data. The homepage examples section links to the interactive demo at `assets/picture-workflow-demo.html`; the showcase lists copyable workflow prompts and every file in the examples folder; the sitemap lists the five page pairs plus that English-only example; the old English URL redirects to the homepage.
+The canonical site is <https://www.myutter.com/>. Every English and Chinese page includes canonical and language-alternate links, social sharing metadata, and structured data. The homepage examples section links to the interactive demo at `assets/picture-workflow-demo.html`; the showcase lists copyable workflow prompts and every file in the examples folder; the sitemap lists the five page pairs plus that English-only example; the old English URL redirects to the homepage.
 
-Search engines only read `robots.txt` from the domain root. When deployed at the root of the custom domain, the included file declares the sitemap URL. Submit <https://www.flow-x.work/sitemap.xml> in your search engine's webmaster tools.
+Search engines only read `robots.txt` from the domain root. When deployed at the root of the custom domain, the included file declares the sitemap URL. Submit <https://www.myutter.com/sitemap.xml> in your search engine's webmaster tools.
 
 When deploying to a different canonical domain or path, update the absolute URLs in the HTML metadata and structured data, `sitemap.xml`, `robots.txt`, and the SEO tests. Keep the share image publicly accessible. The editable source is `assets/social-card.svg`; regenerate `assets/social-card.png` after changing it (for example, with `rsvg-convert`).
 
 Run the SEO checks with Node.js 18 or newer: `node --test tests/seo.test.cjs`. No dependencies are required to serve the site.
 
-## Learn about FlowX
+## Learn about Utter
 
-For current installation instructions, model configuration, MCP, Python SDK, A2A, and licensing information, refer to the [FlowX project documentation](https://github.com/AIpRoBuilder/FlowX#readme).
+For current installation instructions, model configuration, MCP, Python SDK, A2A, and licensing information, refer to the [Utter project documentation](https://github.com/AIpRoBuilder/Utter#readme).
 
 Contact: <peterxcx@gmail.com>

@@ -37,7 +37,7 @@ button, summary { font: inherit; }
 .header-inner { min-height: 76px; display: flex; align-items: center; gap: 28px; }
 .brand { display: inline-flex; align-items: center; flex-shrink: 0; gap: 10px; font-size: 1.38rem; font-weight: 680; letter-spacing: -.04em; color: #ffffff; }
 .brand > span { color: #ffffff; }
-.brand-x { display: inline-block; color: #6b8cff; background: linear-gradient(125deg, #4fc3ff 0%, #6b8cff 52%, #a27bff 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.brand-accent { display: inline-block; color: #6b8cff; background: linear-gradient(125deg, #4fc3ff 0%, #6b8cff 52%, #a27bff 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .desktop-nav { display: flex; align-items: center; gap: 6px; margin-inline: auto; padding: 5px 8px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 999px; background: rgba(255, 255, 255, .04); }
 .desktop-nav a { padding: 7px 14px; border-radius: 999px; color: #a8b2c5; font-size: .84rem; font-weight: 500; transition: color .2s, background .2s; }
 .desktop-nav a:hover { color: #ffffff; background: rgba(255, 255, 255, .06); }
@@ -75,7 +75,7 @@ html[lang="en"] .hero h1 { font-size: clamp(1.9rem, 2.85vw, 2.65rem); line-heigh
 html[lang="zh-CN"] .hero h1 { font-size: clamp(1.75rem, 2.55vw, 2.4rem); line-height: 1.32; letter-spacing: -.025em; font-weight: 650; }
 h1 > span, .text-gradient { color: var(--accent); background: none; background-clip: initial; -webkit-background-clip: initial; -webkit-text-fill-color: currentColor; }
 h1 > .hero-wordmark { display: block; width: fit-content; margin-bottom: 10px; color: #ffffff; font-size: clamp(2.85rem, 4.8vw, 4.3rem); font-weight: 740; line-height: 1.04; letter-spacing: -.035em; background: none; background-clip: initial; -webkit-background-clip: initial; -webkit-text-fill-color: #ffffff; }
-h1 > .hero-wordmark .brand-x { display: inline-block; color: #6b8cff; background: linear-gradient(125deg, #4fc3ff 0%, #6b8cff 52%, #a27bff 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 18px rgba(124, 140, 255, .42)); }
+h1 > .hero-wordmark .brand-accent { display: inline-block; color: #6b8cff; background: linear-gradient(125deg, #4fc3ff 0%, #6b8cff 52%, #a27bff 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 18px rgba(124, 140, 255, .42)); }
 .hero-description { max-width: 520px; margin-bottom: 28px; color: #b2bccf; font-size: 1.06rem; line-height: 1.75; }
 .agent-prompt { max-width: 560px; margin-bottom: 22px; padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-md); background: rgba(14, 19, 32, .88); }
 .prompt-header, .code-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #8b96ab; font: 600 .66rem "SFMono-Regular", Consolas, monospace; letter-spacing: .08em; }
@@ -686,16 +686,16 @@ h2 { margin-bottom: 0; font-size: clamp(1.9rem, 3vw, 2.75rem); line-height: 1.26
 
 .hero-flow-diagram { display: grid; gap: 0; padding: 18px 20px; }
 .flow-node { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 14px; background: rgba(255, 255, 255, .03); }
-.flow-node.is-flowx { border-color: rgba(122, 179, 255, .38); background: rgba(79, 136, 246, .12); }
+.flow-node.is-utter { border-color: rgba(122, 179, 255, .38); background: rgba(79, 136, 246, .12); }
 .flow-node.is-evolve { border-color: rgba(125, 217, 168, .35); background: rgba(125, 217, 168, .08); }
 .flow-node-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(255, 255, 255, .06); color: var(--accent); font: 700 .72rem "SFMono-Regular", Consolas, monospace; }
-.flow-node.is-flowx .flow-node-num { background: rgba(79, 136, 246, .28); color: #ffffff; }
+.flow-node.is-utter .flow-node-num { background: rgba(79, 136, 246, .28); color: #ffffff; }
 .flow-node.is-evolve .flow-node-num { background: rgba(125, 217, 168, .22); color: #9ae7be; }
 .flow-node-body { min-width: 0; }
 .flow-node-body strong { display: block; color: #ffffff; font-size: .88rem; font-weight: 600; line-height: 1.35; }
 .flow-node-body span { display: block; margin-top: 2px; color: #9aa5ba; font-size: .78rem; line-height: 1.48; }
 .flow-node-tag { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .1); background: rgba(8, 12, 22, .7); color: #a7b3c9; font: 600 .62rem "SFMono-Regular", Consolas, "PingFang SC", monospace; white-space: nowrap; }
-.flow-node.is-flowx .flow-node-tag { border-color: rgba(122, 179, 255, .42); color: #b7d4ff; }
+.flow-node.is-utter .flow-node-tag { border-color: rgba(122, 179, 255, .42); color: #b7d4ff; }
 .flow-node.is-evolve .flow-node-tag { border-color: rgba(125, 217, 168, .4); color: #9ae7be; }
 
 .flow-connector { display: flex; align-items: center; gap: 10px; padding: 5px 0 5px 28px; color: #7e8da8; font-size: .7rem; }

@@ -106,7 +106,7 @@ document.querySelectorAll('[data-quote-carousel]').forEach((carousel) => {
   start();
 });
 
-// Interactive Agent <-> FlowX runtime walkthrough
+// Interactive Agent <-> Utter runtime walkthrough
 document.querySelectorAll('[data-interaction-demo]').forEach((demo) => {
   const tabs = [...demo.querySelectorAll('[data-demo-tab]')];
   const panels = [...demo.querySelectorAll('[data-demo-panel]')];
@@ -262,8 +262,8 @@ document.querySelectorAll('[data-manual-nav]').forEach((nav) => {
 // Live repository numbers where the page shows GitHub stats
 const liveStats = document.querySelectorAll('[data-github-stat]');
 if (liveStats.length > 0) {
-  const GITHUB_REPO = 'AIpRoBuilder/FlowX';
-  const CACHE_KEY = 'flowx:github-stats:v1';
+  const GITHUB_REPO = 'AIpRoBuilder/Utter';
+  const CACHE_KEY = 'utter:github-stats:v1';
   const CACHE_TTL_MS = 5 * 60 * 1000;
   const STALE_MAX_MS = 24 * 60 * 60 * 1000;
   const REQUEST_TIMEOUT_MS = 4500;

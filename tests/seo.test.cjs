@@ -5,7 +5,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
-const site = 'https://www.flow-x.work/';
+const site = 'https://www.myutter.com/';
 const imageUrl = `${site}assets/social-card.png`;
 const demoUrl = `${site}assets/picture-workflow-demo.html`;
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
@@ -92,7 +92,7 @@ for (const page of pages) {
     assert.equal(structured.url, page.url);
     assert.equal(structured.inLanguage, page.language);
     if (page.type === 'SoftwareSourceCode') {
-      assert.equal(structured.codeRepository, 'https://github.com/AIpRoBuilder/FlowX');
+      assert.equal(structured.codeRepository, 'https://github.com/AIpRoBuilder/Utter');
     }
 
     assert.match(html, /href="styles\.css"/);
@@ -196,7 +196,7 @@ test('manual pages expose the setup, FAQ, and capability anchors used across the
 test('homepages ship the workflow diagram hero, aligned experience comparison, 4-step usage flow, supported agents, and copyable prompt', () => {
   for (const file of ['index.html', 'index.zh-CN.html']) {
     const html = read(file);
-    assert.match(html, /class="hero-wordmark">Flow<span class="brand-x">X<\/span></, `${file} includes two-tone FlowX in Hero slogan`);
+    assert.match(html, /class="hero-wordmark">Utte<span class="brand-accent">r<\/span></, `${file} includes two-tone Utter in Hero slogan`);
     assert.match(html, /class="hero-flow-card"/, `${file} includes Hero workflow-building flow diagram`);
     assert.match(html, /class="pain-compare-stack"/, `${file} includes 1-to-1 aligned experience comparison`);
     assert.equal([...html.matchAll(/class="pain-pillar"/g)].length, 3, `${file} has 3 experience comparison pillars`);
@@ -329,13 +329,13 @@ test('site.js updates live GitHub stats via fallbacks when api.github.com is rat
           { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': String(Math.floor(Date.now() / 1000) + 1800) }
         );
       }
-      if (url.endsWith('/stars/AIpRoBuilder/FlowX.json')) return jsonResponse({ value: '1.2k' });
-      if (url.endsWith('/forks/AIpRoBuilder/FlowX.json')) return jsonResponse({ value: '15' });
-      if (url === 'https://ungh.cc/repos/AIpRoBuilder/FlowX') {
+      if (url.endsWith('/stars/AIpRoBuilder/Utter.json')) return jsonResponse({ value: '1.2k' });
+      if (url.endsWith('/forks/AIpRoBuilder/Utter.json')) return jsonResponse({ value: '15' });
+      if (url === 'https://ungh.cc/repos/AIpRoBuilder/Utter') {
         return jsonResponse({ repo: { stars: 1234, forks: 15 } });
       }
-      if (url.endsWith('/v/release/AIpRoBuilder/FlowX.json')) return jsonResponse({ value: 'v1.0.6' });
-      if (url === 'https://ungh.cc/repos/AIpRoBuilder/FlowX/releases') {
+      if (url.endsWith('/v/release/AIpRoBuilder/Utter.json')) return jsonResponse({ value: 'v1.0.6' });
+      if (url === 'https://ungh.cc/repos/AIpRoBuilder/Utter/releases') {
         return jsonResponse({
           releases: [{ tag: 'v1.0.5' }, { tag: 'v1.0.4' }, { tag: 'v1.0.3' }, { tag: 'v1.0.2' }, { tag: 'v1.0.1' }, { tag: 'v1.0.0' }, { tag: 'v1' }],
         });

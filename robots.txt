@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.flow-x.work/sitemap.xml
+Sitemap: https://www.myutter.com/sitemap.xml

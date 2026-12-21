@@ -6,7 +6,7 @@ This is the static introduction website for Utter. **Utter it. It runs.** Utter 
 
 ## Local preview
 
-Serve this directory with any static file server, or open `index.html` in a browser. English is the default, with Chinese available through the language switcher. No build step or frontend dependencies are required.
+Serve this directory with any static file server (for example `python3 -m http.server`). English is the default, with Chinese available through the language switcher. No build step or frontend dependencies are required.
 
 ## Deployment
 

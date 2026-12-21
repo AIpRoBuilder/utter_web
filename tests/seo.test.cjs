@@ -240,6 +240,13 @@ test('all internal links and copy targets resolve across every HTML page', () =>
   }
 });
 
+test('home links use the canonical root URL instead of index.html', () => {
+  for (const file of [...pages.map((page) => page.file), 'assets/picture-workflow-demo.html']) {
+    const html = read(file);
+    assert.doesNotMatch(html, /href="(?:\.\.\/)?index\.html(?:[#"])/, `${file} links / instead of index.html`);
+  }
+});
+
 test('every page links the four product surfaces', () => {
   for (const page of pages) {
     const html = read(page.file);

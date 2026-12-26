@@ -193,11 +193,14 @@ test('manual pages expose the setup, FAQ, and capability anchors used across the
   }
 });
 
-test('homepages ship the workflow diagram hero, aligned experience comparison, 4-step usage flow, supported agents, and copyable prompt', () => {
+test('homepages ship a simple hero, Utter highlights, aligned experience comparison, 4-step usage flow, supported agents, and copyable prompt', () => {
   for (const file of ['index.html', 'index.zh-CN.html']) {
     const html = read(file);
     assert.match(html, /class="hero-wordmark">Utte<span class="brand-accent">r<\/span></, `${file} includes two-tone Utter in Hero slogan`);
-    assert.match(html, /class="hero-flow-card"/, `${file} includes Hero workflow-building flow diagram`);
+    assert.match(html, /hero-inner hero-simple-layout/, `${file} uses the simple centered hero layout`);
+    assert.doesNotMatch(html, /class="hero-flow-card"/, `${file} keeps the hero simple without the diagram card`);
+    assert.match(html, /id="features"/, `${file} includes the Utter highlights section`);
+    assert.equal([...html.matchAll(/class="feature-duo-card"/g)].length, 2, `${file} lists 2 Utter highlights`);
     assert.match(html, /class="pain-compare-stack"/, `${file} includes 1-to-1 aligned experience comparison`);
     assert.equal([...html.matchAll(/class="pain-pillar"/g)].length, 3, `${file} has 3 experience comparison pillars`);
     assert.equal([...html.matchAll(/class="pain-pair-row"/g)].length, 9, `${file} has 9 aligned comparison rows`);

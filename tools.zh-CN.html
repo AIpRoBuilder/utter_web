@@ -156,14 +156,14 @@
               <div class="code-window"><div class="code-header"><span>mcp.json</span><button type="button" class="copy-button" data-copy-target="tools-mcp" data-copied="已复制" data-failed="请手动复制" aria-label="复制 MCP 配置"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div><pre><code id="tools-mcp">{
   "mcpServers": {
     "utter": {
-      "command": "/absolute/path/to/venv/bin/utter-mcp",
+      "command": "/absolute/path/to/Utter/.venv/bin/utter-mcp",
       "env": {
         "UTTER_DEFAULT_WORKSPACE": "/absolute/path/to/utter_workspaces"
       }
     }
   }
 }</code></pre><span class="copy-result" role="status" aria-live="polite"></span></div>
-              <p class="code-caption">需要检查入口时，可以手动运行 <code>utter-mcp</code> 或 <code>utter-mcp --verbose</code>。</p>
+              <p class="code-caption">该命令只在源码安装（<code>pip install -e .</code>）成功后存在；在检出目录内运行 <code>.venv/bin/utter-mcp --verbose</code> 可检查入口。各宿主配置格式不同，见<a href="manual.zh-CN.html#mcp">注册 MCP</a>与 <a href="https://github.com/AIpRoBuilder/Utter/blob/main/README.zh-CN.md#quickstart" target="_blank" rel="noopener noreferrer">README 快速开始 ↗</a>。</p>
             </article>
             <article class="code-card">
               <div class="code-card-intro"><span class="card-index">02 / PYTHON SDK</span><h3>你的应用</h3><p><code>UtterClient</code> 暴露同一套协议——用 <code>build()</code> 编译、用 <code>describe_workflow()</code> 检查接口，并用 <code>run_step()</code> 处理运行与暂停。</p></div>

@@ -93,7 +93,7 @@
           <p class="section-lead">Everything needed to run Utter locally: the workflow line model, prerequisites, installation, workspace configuration, MCP registration, the Utter helper Skill, interactive runtime invocation, Python SDK, A2A, and guardrails.</p>
           <div class="page-actions">
             <a class="button button-primary" href="#install">Install <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="https://github.com/AIpRoBuilder/Utter#setup" target="_blank" rel="noopener noreferrer">Canonical README <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="https://github.com/AIpRoBuilder/Utter#quickstart" target="_blank" rel="noopener noreferrer">Canonical README <span aria-hidden="true">↗</span></a>
           </div>
           <div class="page-meta"><span><strong>PYTHON 3.10+</strong></span><span><strong>GIT REQUIRED</strong></span><span><strong>23 MCP TOOLS</strong></span><span><strong>NO MODEL KEY IN UTTER</strong></span><span><strong>APACHE 2.0</strong></span></div>
         </div>
@@ -134,10 +134,11 @@
               <p class="eyebrow"><span>01</span> / REQUIREMENTS</p>
               <h2>What you need</h2>
               <ul>
-                <li>Python 3.10 or later.</li>
-                <li>Git, to clone Utter and install its <code>ag_ui_workflow</code> runtime dependency.</li>
+                <li>Python 3.10 or later. Any 3.10+ interpreter works; the examples write <code>python3.10</code>. If that command is not on your <code>PATH</code> (common on macOS, where python.org installs to <code>/Library/Frameworks/Python.framework/Versions/3.10/bin/</code>), substitute the interpreter's absolute path, or install a 3.10+ build first and check <code>python3 --version</code>.</li>
+                <li>Git, to clone Utter and to fetch its <code>ag_ui_workflow</code> runtime dependency from GitHub during install. <code>pip install -e .</code> also needs PyPI access, so run it in a normal terminal if your agent sandboxes network access.</li>
                 <li>An MCP- or Skill-capable coding agent, or your own Python or A2A agent, to author the artifacts Utter's contracts request.</li>
               </ul>
+              <div class="manual-note"><strong>Install from source only:</strong> Utter is not published on PyPI, npm, or an MCP registry. Do not run <code>pip install utter</code> or <code>npx utter</code>—those names belong to unrelated projects. The only install path is cloning the GitHub repository below; the <a href="https://github.com/AIpRoBuilder/Utter#quickstart" target="_blank" rel="noopener noreferrer">README Quick Start ↗</a> is the canonical, always-current version of these steps.</div>
               <p>Utter's own builder and service manager do not call an LLM. Utter sends contracts to your coding agent, audits and tests what comes back, publishes immutable versions, renders the FastAPI service, and runs it.</p>
               <div class="manual-note"><strong>Provider credentials:</strong> Utter itself needs no model API key. External provider and media variables (such as search, image, or video keys) are only needed by workflows you generate that call those external services—place them in the process environment or that workflow's own <code>service/service_&lt;id&gt;/.env</code>.</div>
             </section>
@@ -145,16 +146,17 @@
             <section class="manual-block" id="install">
               <p class="eyebrow"><span>02</span> / INSTALL</p>
               <h2>Clone and install</h2>
-              <p>One installation includes the shared core, the 23-tool MCP server, the Python SDK, and the A2A adapter.</p>
+              <p>One installation includes the shared core, the 23-tool MCP server, the Python SDK, and the A2A adapter. If these steps ever drift, the <a href="https://github.com/AIpRoBuilder/Utter#quickstart" target="_blank" rel="noopener noreferrer">README Quick Start ↗</a> wins; this page mirrors it.</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-install" data-copied="Copied" data-failed="Copy manually" aria-label="Copy installation commands"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
                 <pre><code id="manual-install">git clone https://github.com/AIpRoBuilder/Utter.git
 cd Utter
-python3.10 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e .</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
+python3.10 -m venv .venv          # any Python 3.10+ works; use its absolute path if python3.10 is not on PATH
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -e .
+ls .venv/bin/utter-mcp            # the entry point only exists after the install succeeds</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
+              <p><code>source .venv/bin/activate</code> only lasts for the current shell, and agent tool calls often start a fresh shell per command, so the commands above call <code>.venv/bin/python</code> directly. Do the same later: use <code>.venv/bin/utter-mcp</code>, not a bare <code>utter-mcp</code>. <code>pip install -e .</code> is an editable source install that resolves <code>ag_ui_workflow</code> from GitHub and the remaining packages from PyPI, so it needs network access.</p>
               <p>Poetry, uv, and conda are also documented. With Poetry: <code>poetry env use python3.10</code> and <code>poetry install</code>. With uv: <code>uv sync</code>. With conda: <code>conda env create -f environment.yml</code>.</p>
             </section>
 
@@ -176,19 +178,18 @@ UTTER_DEFAULT_WORKSPACE=./.utter_workspaces</code></pre><span class="copy-result
             <section class="manual-block" id="mcp">
               <p class="eyebrow"><span>04</span> / MCP</p>
               <h2>Register the local server</h2>
-              <p>Check the entry point, then register the absolute path to your virtual environment's <code>utter-mcp</code> in your MCP client (such as VS Code / Copilot, Claude Code, Codex, or another local stdio MCP host).</p>
+              <p>Check the entry point from the Utter checkout, then register the <strong>absolute path</strong> to <code>.venv/bin/utter-mcp</code> in your MCP client (such as VS Code / Copilot, Claude Code, Codex, or another local stdio MCP host).</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-mcp-run" data-copied="Copied" data-failed="Copy manually" aria-label="Copy MCP server commands"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
-                <pre><code id="manual-mcp-run">utter-mcp            # local stdio entry point (23 tools)
-utter-mcp --verbose  # verbose logging on stderr
-python3.10 run_server.py  # source-checkout entry point</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
+                <pre><code id="manual-mcp-run">.venv/bin/utter-mcp --verbose   # run inside the Utter checkout; verbose logs go to stderr
+.venv/bin/python run_server.py  # source-checkout entry point without installing</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
               <div class="code-window">
-                <div class="code-header"><span>mcp.json</span><button type="button" class="copy-button" data-copy-target="manual-mcp" data-copied="Copied" data-failed="Copy manually" aria-label="Copy MCP configuration"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
+                <div class="code-header"><span>mcp.json (Claude-style JSON)</span><button type="button" class="copy-button" data-copy-target="manual-mcp" data-copied="Copied" data-failed="Copy manually" aria-label="Copy MCP configuration"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div>
                 <pre><code id="manual-mcp">{
   "mcpServers": {
     "utter": {
-      "command": "/absolute/path/to/your/venv/bin/utter-mcp",
+      "command": "/absolute/path/to/Utter/.venv/bin/utter-mcp",
       "env": {
         "UTTER_DEFAULT_WORKSPACE": "/absolute/path/to/utter_workspaces"
       }
@@ -196,7 +197,13 @@ python3.10 run_server.py  # source-checkout entry point</code></pre><span class=
   }
 }</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
-              <p>MCP hosts may not inherit your shell's <code>PATH</code>. Use absolute paths and store workflow credentials according to your client's security guidance.</p>
+              <p>Replace every <code>/absolute/path/...</code> placeholder with your real paths—the directory is <code>.venv</code>, not <code>venv</code>. MCP hosts do not inherit your shell's <code>PATH</code>, so a bare <code>utter-mcp</code> is reported as not found; if the host still cannot start the server, run the configured command manually and fix that error first. Each host reads a different config shape:</p>
+              <ul>
+                <li><strong>Claude Code:</strong> <code>claude mcp add utter -s user -e UTTER_DEFAULT_WORKSPACE=/absolute/path/to/utter_workspaces -- /absolute/path/to/Utter/.venv/bin/utter-mcp</code>, then check <code>claude mcp list</code>.</li>
+                <li><strong>Codex:</strong> add a <code>[mcp_servers.utter]</code> table to <code>~/.codex/config.toml</code> with <code>command = "/absolute/path/to/Utter/.venv/bin/utter-mcp"</code>, plus an <code>[mcp_servers.utter.env]</code> table for <code>UTTER_DEFAULT_WORKSPACE</code>.</li>
+                <li><strong>VS Code / Copilot:</strong> declare the server under the <code>"servers"</code> key of <code>.vscode/mcp.json</code> with <code>"type": "stdio"</code>—not the <code>"mcpServers"</code> shape above.</li>
+              </ul>
+              <p>Store workflow credentials according to your client's security guidance.</p>
             </section>
 
             <section class="manual-block" id="agent-skill">
@@ -207,8 +214,9 @@ python3.10 run_server.py  # source-checkout entry point</code></pre><span class=
                 <div class="manual-mini"><h3>VS Code / Copilot (documented path)</h3><p><code>mkdir -p ~/.copilot/skills/utter-workflows &amp;&amp; cp -R skills/utter-workflows/. ~/.copilot/skills/utter-workflows/</code> (or project-local <code>.github/skills/utter-workflows</code>).</p></div>
                 <div class="manual-mini"><h3>Hermes Agent (Skill + read-only plugin)</h3><p><code>hermes skills install AIpRoBuilder/Utter/skills/utter-workflows</code><br />Viewer plugin: <code>hermes plugins install AIpRoBuilder/Utter/plugins/hermes-utter --enable</code></p></div>
                 <div class="manual-mini"><h3>DeepSeek Harness 0.2.2-rc.1 (Skill + viewer)</h3><p>Copy <code>skills/utter-workflows/.</code> to <code>.dsh/skills/utter-workflows/</code>.<br />Read-only viewer: <code>dsh plugin --profile web add ./plugins/deepseek-harness-utter</code></p></div>
-                <div class="manual-mini"><h3>MCP / Skill-compatible hosts</h3><p>Claude Code, Codex, and other local MCP hosts can register <code>utter-mcp</code> above, or install the helper Skill via <code>npx skills add AIpRoBuilder/Utter --skill utter-workflows</code>.</p></div>
+                <div class="manual-mini"><h3>Claude Code / Codex</h3><p>Register <code>utter-mcp</code> above, or copy the Skill folder from the checkout: <code>mkdir -p ~/.claude/skills/utter-workflows &amp;&amp; cp -R skills/utter-workflows/. ~/.claude/skills/utter-workflows/</code> (use <code>~/.codex/skills/utter-workflows</code> for Codex). <code>npx skills add AIpRoBuilder/Utter --skill utter-workflows</code> also works when Node and <code>npx</code> are on <code>PATH</code>.</p></div>
               </div>
+              <p>Copying the helper Skill only installs instructions and scripts—its CLI scripts still run against the virtual environment from step 02. If an older <code>flowx-workflows</code> Skill from Utter's FlowX predecessor is present, replace it with <code>utter-workflows</code>; <code>utter-mcp</code> and <code>utter_sdk</code> replaced the old <code>flowx-mcp</code>/<code>flowx_sdk</code> names.</p>
               <p>Both the DeepSeek Harness plugin and the Hermes Agent plugin are <strong>read-only</strong> viewers (plans, run journals, media previews; DSH also exposes per-workflow <strong>Edit .env</strong>). Building, running, and evolving workflow lines stay in MCP, the Python SDK, or the helper Skill.</p>
             </section>
 
@@ -335,6 +343,10 @@ plugins/        DeepSeek Harness · Hermes (read-only viewers)</pre>
                 <details>
                   <summary>Where are my workflows and run logs stored?<span aria-hidden="true">+</span></summary>
                   <p>Everything stays locally on your machine so you can inspect or back it up anytime. Always review generated code and external permissions before running.</p>
+                </details>
+                <details>
+                  <summary>My agent says it cannot find <code>utter-mcp</code> or <code>python3.10</code>—what now?<span aria-hidden="true">+</span></summary>
+                  <p>Utter is a source install: <code>utter-mcp</code> only exists at <code>Utter/.venv/bin/utter-mcp</code> after <code>pip install -e .</code> succeeds—never use <code>pip install utter</code> or <code>npx utter</code>. If <code>python3.10</code> is missing from <code>PATH</code>, call a Python 3.10+ interpreter by absolute path. Agent shells start fresh per command and sandboxes may block network access, so run the install in a normal terminal and register the absolute <code>.venv/bin/utter-mcp</code> path in your host's own config format. The <a href="https://github.com/AIpRoBuilder/Utter#quickstart" target="_blank" rel="noopener noreferrer">README Quick Start ↗</a> stays current if this page lags.</p>
                 </details>
               </div>
             </section>

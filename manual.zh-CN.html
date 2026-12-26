@@ -93,7 +93,7 @@
           <p class="section-lead">本地运行 Utter 需要的一切：工作流线模型、前置条件、安装、工作区配置、MCP 注册、Utter 辅助 Skill、交互式运行时调用、Python SDK、A2A 与安全边界。</p>
           <div class="page-actions">
             <a class="button button-primary" href="#install">开始安装 <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="https://github.com/AIpRoBuilder/Utter/blob/main/README.zh-CN.md#setup" target="_blank" rel="noopener noreferrer">官方 README <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="https://github.com/AIpRoBuilder/Utter/blob/main/README.zh-CN.md#quickstart" target="_blank" rel="noopener noreferrer">官方 README <span aria-hidden="true">↗</span></a>
           </div>
           <div class="page-meta"><span><strong>PYTHON 3.10+</strong></span><span><strong>需要 GIT</strong></span><span><strong>23 个 MCP 工具</strong></span><span><strong>UTTER 自身无需模型密钥</strong></span><span><strong>APACHE 2.0</strong></span></div>
         </div>
@@ -134,10 +134,11 @@
               <p class="eyebrow"><span>01</span> / 前置条件</p>
               <h2>你需要什么</h2>
               <ul>
-                <li>Python 3.10 或更高版本。</li>
-                <li>Git，用于克隆 Utter 并安装其 <code>ag_ui_workflow</code> 运行时依赖。</li>
+                <li>Python 3.10 或更高版本。任意 3.10+ 解释器均可；下文示例写作 <code>python3.10</code>。如果它不在 <code>PATH</code> 上（macOS 上 python.org 安装包默认位于 <code>/Library/Frameworks/Python.framework/Versions/3.10/bin/</code>），请改用解释器的绝对路径，或先安装 3.10+ 并用 <code>python3 --version</code> 确认。</li>
+                <li>Git，用于克隆 Utter，并在安装时从 GitHub 拉取其 <code>ag_ui_workflow</code> 运行时依赖。<code>pip install -e .</code> 同时需要访问 PyPI；若 Agent 的沙箱禁止联网，请在普通终端执行安装。</li>
                 <li>支持 MCP 或 Skill 的编码 Agent，或你自己的 Python / A2A Agent，用于按 Utter 契约编写产物。</li>
               </ul>
+              <div class="manual-note"><strong>仅支持源码安装：</strong>Utter 没有发布到 PyPI、npm 或 MCP 注册表。不要执行 <code>pip install utter</code> 或 <code>npx utter</code>——这些名字属于无关项目。唯一的安装路径是下方从 GitHub 克隆源码；<a href="https://github.com/AIpRoBuilder/Utter/blob/main/README.zh-CN.md#quickstart" target="_blank" rel="noopener noreferrer">README 快速开始 ↗</a> 是始终最新的官方版本。</div>
               <p>Utter 自身的构建器与服务管理器不调用大模型。Utter 向你的编码 Agent 下发契约，审计并测试返回的产物，发布不可变版本，渲染 FastAPI 服务并运行它。</p>
               <div class="manual-note"><strong>服务商凭据说明：</strong>Utter 本身不需要模型 API Key。外部服务商与媒体环境变量（例如搜索、出图或视频密钥）仅在你生成的工作流调用这些外部服务时才需要，请配置在进程环境或该工作流的 <code>service/service_&lt;id&gt;/.env</code> 中。</div>
             </section>
@@ -145,16 +146,17 @@
             <section class="manual-block" id="install">
               <p class="eyebrow"><span>02</span> / 安装</p>
               <h2>克隆并安装</h2>
-              <p>一次安装包含共享核心、23 工具 MCP 服务器、Python SDK 与 A2A 适配器。</p>
+              <p>一次安装包含共享核心、23 工具 MCP 服务器、Python SDK 与 A2A 适配器。若本页与 <a href="https://github.com/AIpRoBuilder/Utter/blob/main/README.zh-CN.md#quickstart" target="_blank" rel="noopener noreferrer">README 快速开始 ↗</a> 有出入，以 README 为准。</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-install" data-copied="已复制" data-failed="请手动复制" aria-label="复制安装命令"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
                 <pre><code id="manual-install">git clone https://github.com/AIpRoBuilder/Utter.git
 cd Utter
-python3.10 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e .</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
+python3.10 -m venv .venv          # 任意 Python 3.10+ 均可；python3.10 不在 PATH 时用其绝对路径
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -e .
+ls .venv/bin/utter-mcp            # 安装成功后才会生成入口脚本</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
+              <p><code>source .venv/bin/activate</code> 只在当前 Shell 生效，而 Agent 的每次命令往往是新 Shell，所以上面的命令直接调用 <code>.venv/bin/python</code>；后续同理，请使用 <code>.venv/bin/utter-mcp</code>，而不是裸的 <code>utter-mcp</code>。<code>pip install -e .</code> 是可编辑源码安装：会从 GitHub 拉取 <code>ag_ui_workflow</code>、从 PyPI 安装其余依赖，需要联网。</p>
               <p>项目也支持 Poetry、uv 和 conda。Poetry：<code>poetry env use python3.10</code> 与 <code>poetry install</code>；uv：<code>uv sync</code>；conda：<code>conda env create -f environment.yml</code>。</p>
             </section>
 
@@ -176,19 +178,18 @@ UTTER_DEFAULT_WORKSPACE=./.utter_workspaces</code></pre><span class="copy-result
             <section class="manual-block" id="mcp">
               <p class="eyebrow"><span>04</span> / MCP</p>
               <h2>注册本地 MCP 服务</h2>
-              <p>先验证入口，再把虚拟环境中 <code>utter-mcp</code> 的绝对路径注册到 MCP 客户端（例如 VS Code / Copilot、Claude Code、Codex 或其他本地 stdio MCP 宿主）。</p>
+              <p>先在 Utter 检出目录内验证入口，再把 <code>.venv/bin/utter-mcp</code> 的<strong>绝对路径</strong>注册到 MCP 客户端（例如 VS Code / Copilot、Claude Code、Codex 或其他本地 stdio MCP 宿主）。</p>
               <div class="code-window">
                 <div class="code-header"><span>bash</span><button type="button" class="copy-button" data-copy-target="manual-mcp-run" data-copied="已复制" data-failed="请手动复制" aria-label="复制 MCP 服务命令"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
-                <pre><code id="manual-mcp-run">utter-mcp            # 本地 stdio 入口（23 个工具）
-utter-mcp --verbose  # 在 stderr 输出详细日志
-python3.10 run_server.py  # 源码检出入口</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
+                <pre><code id="manual-mcp-run">.venv/bin/utter-mcp --verbose   # 在 Utter 检出目录内运行；详细日志输出到 stderr
+.venv/bin/python run_server.py  # 不安装也能用的源码检出入口</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
               <div class="code-window">
-                <div class="code-header"><span>mcp.json</span><button type="button" class="copy-button" data-copy-target="manual-mcp" data-copied="已复制" data-failed="请手动复制" aria-label="复制 MCP 配置"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
+                <div class="code-header"><span>mcp.json（Claude 风格 JSON）</span><button type="button" class="copy-button" data-copy-target="manual-mcp" data-copied="已复制" data-failed="请手动复制" aria-label="复制 MCP 配置"><span aria-hidden="true">▢</span> <span class="copy-label">复制</span></button></div>
                 <pre><code id="manual-mcp">{
   "mcpServers": {
     "utter": {
-      "command": "/absolute/path/to/your/venv/bin/utter-mcp",
+      "command": "/absolute/path/to/Utter/.venv/bin/utter-mcp",
       "env": {
         "UTTER_DEFAULT_WORKSPACE": "/absolute/path/to/utter_workspaces"
       }
@@ -196,7 +197,13 @@ python3.10 run_server.py  # 源码检出入口</code></pre><span class="copy-res
   }
 }</code></pre><span class="copy-result" role="status" aria-live="polite"></span>
               </div>
-              <p>MCP 宿主可能不会继承 Shell 的 <code>PATH</code>。请使用绝对路径，并按客户端的安全建议保管工作流凭据。</p>
+              <p>请把所有 <code>/absolute/path/...</code> 占位符替换成真实路径——目录名是 <code>.venv</code> 而不是 <code>venv</code>。MCP 宿主不会继承 Shell 的 <code>PATH</code>，所以裸写 <code>utter-mcp</code> 会被报为找不到；若宿主仍无法启动服务，先在终端手动执行配置里的命令并解决该报错。不同宿主读取的配置格式不同：</p>
+              <ul>
+                <li><strong>Claude Code：</strong><code>claude mcp add utter -s user -e UTTER_DEFAULT_WORKSPACE=/absolute/path/to/utter_workspaces -- /absolute/path/to/Utter/.venv/bin/utter-mcp</code>，再用 <code>claude mcp list</code> 确认。</li>
+                <li><strong>Codex：</strong>在 <code>~/.codex/config.toml</code> 添加 <code>[mcp_servers.utter]</code> 表，写 <code>command = "/absolute/path/to/Utter/.venv/bin/utter-mcp"</code>，并用 <code>[mcp_servers.utter.env]</code> 表设置 <code>UTTER_DEFAULT_WORKSPACE</code>。</li>
+                <li><strong>VS Code / Copilot：</strong>在 <code>.vscode/mcp.json</code> 的 <code>"servers"</code> 键下声明服务并写 <code>"type": "stdio"</code>——不是上面的 <code>"mcpServers"</code> 结构。</li>
+              </ul>
+              <p>请按客户端的安全建议保管工作流凭据。</p>
             </section>
 
             <section class="manual-block" id="agent-skill">
@@ -207,8 +214,9 @@ python3.10 run_server.py  # 源码检出入口</code></pre><span class="copy-res
                 <div class="manual-mini"><h3>VS Code / Copilot（已记录路径）</h3><p><code>mkdir -p ~/.copilot/skills/utter-workflows &amp;&amp; cp -R skills/utter-workflows/. ~/.copilot/skills/utter-workflows/</code>（或项目级 <code>.github/skills/utter-workflows</code>）。</p></div>
                 <div class="manual-mini"><h3>Hermes Agent（Skill + 只读插件）</h3><p><code>hermes skills install AIpRoBuilder/Utter/skills/utter-workflows</code><br />查看器插件：<code>hermes plugins install AIpRoBuilder/Utter/plugins/hermes-utter --enable</code></p></div>
                 <div class="manual-mini"><h3>DeepSeek Harness 0.2.2-rc.1（Skill + 查看器）</h3><p>将 <code>skills/utter-workflows/.</code> 复制到 <code>.dsh/skills/utter-workflows/</code>。<br />只读查看器：<code>dsh plugin --profile web add ./plugins/deepseek-harness-utter</code></p></div>
-                <div class="manual-mini"><h3>兼容 MCP / Skill 的宿主</h3><p>Claude Code、Codex 等本地 MCP 宿主可注册上方的 <code>utter-mcp</code>，或通过 <code>npx skills add AIpRoBuilder/Utter --skill utter-workflows</code> 安装辅助 Skill。</p></div>
+                <div class="manual-mini"><h3>Claude Code / Codex</h3><p>可注册上方的 <code>utter-mcp</code>，或在检出目录内复制 Skill 文件夹：<code>mkdir -p ~/.claude/skills/utter-workflows &amp;&amp; cp -R skills/utter-workflows/. ~/.claude/skills/utter-workflows/</code>（Codex 用 <code>~/.codex/skills/utter-workflows</code>）。Node 与 <code>npx</code> 在 <code>PATH</code> 上时也可用 <code>npx skills add AIpRoBuilder/Utter --skill utter-workflows</code>。</p></div>
               </div>
+              <p>复制辅助 Skill 只安装说明和脚本——其中的 CLI 脚本仍要使用第 02 步创建的虚拟环境运行。如果机器上还留着 Utter 前身 FlowX 的旧 <code>flowx-workflows</code> Skill，请替换为 <code>utter-workflows</code>；<code>utter-mcp</code> 与 <code>utter_sdk</code> 已取代旧的 <code>flowx-mcp</code>/<code>flowx_sdk</code> 命名。</p>
               <p>DeepSeek Harness 插件与 Hermes Agent 插件均为<strong>只读</strong>查看器（计划图、运行日志、媒体预览；DSH 另提供按工作流隔离的 <strong>Edit .env</strong> 面板）。构建、运行与演进工作流线都在 MCP、Python SDK 或辅助 Skill 中执行。</p>
             </section>
 
@@ -334,6 +342,10 @@ plugins/        DeepSeek Harness · Hermes（只读查看器）</pre>
                 <details>
                   <summary>工作流和运行记录保存在哪里？<span aria-hidden="true">+</span></summary>
                   <p>全部保存在你本机目录中，方便随时检查与备份；运行前请先审阅代码和外部操作权限。</p>
+                </details>
+                <details>
+                  <summary>Agent 说找不到 <code>utter-mcp</code> 或 <code>python3.10</code>，怎么办？<span aria-hidden="true">+</span></summary>
+                  <p>Utter 只支持源码安装：<code>utter-mcp</code> 只在 <code>pip install -e .</code> 成功后存在于 <code>Utter/.venv/bin/utter-mcp</code>——不要用 <code>pip install utter</code> 或 <code>npx utter</code>。若 <code>python3.10</code> 不在 <code>PATH</code> 上，请用绝对路径调用 Python 3.10+ 解释器。Agent 的每条命令都是新 Shell，沙箱还可能禁止联网，所以请在普通终端完成安装，并按宿主自己的配置格式注册 <code>.venv/bin/utter-mcp</code> 的绝对路径。本页滞后时，以 <a href="https://github.com/AIpRoBuilder/Utter/blob/main/README.zh-CN.md#quickstart" target="_blank" rel="noopener noreferrer">README 快速开始 ↗</a> 为准。</p>
                 </details>
               </div>
             </section>

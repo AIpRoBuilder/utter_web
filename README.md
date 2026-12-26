@@ -30,6 +30,6 @@ docker compose up --build -d
 
 ## 了解 Utter
 
-有关安装、模型配置、MCP 接入、Python SDK、A2A 和许可证的最新信息，请参阅 [Utter 项目文档](https://github.com/AIpRoBuilder/Utter/blob/main/README.zh-CN.md)。
+安装、MCP 接入、Python SDK、A2A 与许可证的最新信息以 [Utter 项目 README 的快速开始](https://github.com/AIpRoBuilder/Utter/blob/main/README.zh-CN.md#quickstart) 为准；本仓库的 [manual.zh-CN.html](manual.zh-CN.html) 是安装、MCP 注册与辅助 Skill 步骤的中文镜像（英文见 [manual.html](manual.html) 与 [README Quick Start](https://github.com/AIpRoBuilder/Utter#quickstart)）。
 
 联系：<peterxcx@gmail.com>

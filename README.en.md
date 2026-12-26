@@ -30,6 +30,6 @@ Run the SEO checks with Node.js 18 or newer: `node --test tests/seo.test.cjs`. N
 
 ## Learn about Utter
 
-For current installation instructions, model configuration, MCP, Python SDK, A2A, and licensing information, refer to the [Utter project documentation](https://github.com/AIpRoBuilder/Utter#readme).
+The [Utter README Quick Start](https://github.com/AIpRoBuilder/Utter#quickstart) is the canonical source for installation; this repository's [manual.html](manual.html) mirrors its install, MCP registration, and helper Skill steps (Chinese: [manual.zh-CN.html](manual.zh-CN.html) and [中文 README 快速开始](https://github.com/AIpRoBuilder/Utter/blob/main/README.zh-CN.md#quickstart)). For the Python SDK, A2A, and licensing, refer to the [Utter project documentation](https://github.com/AIpRoBuilder/Utter#readme).
 
 Contact: <peterxcx@gmail.com>

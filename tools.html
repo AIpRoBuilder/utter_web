@@ -156,14 +156,14 @@
               <div class="code-window"><div class="code-header"><span>mcp.json</span><button type="button" class="copy-button" data-copy-target="tools-mcp" data-copied="Copied" data-failed="Copy manually" aria-label="Copy MCP configuration"><span aria-hidden="true">▢</span> <span class="copy-label">Copy</span></button></div><pre><code id="tools-mcp">{
   "mcpServers": {
     "utter": {
-      "command": "/absolute/path/to/venv/bin/utter-mcp",
+      "command": "/absolute/path/to/Utter/.venv/bin/utter-mcp",
       "env": {
         "UTTER_DEFAULT_WORKSPACE": "/absolute/path/to/utter_workspaces"
       }
     }
   }
 }</code></pre><span class="copy-result" role="status" aria-live="polite"></span></div>
-              <p class="code-caption">Start the server manually with <code>utter-mcp</code> or <code>utter-mcp --verbose</code> when you want to inspect the entry point.</p>
+              <p class="code-caption">The command only exists after the source install (<code>pip install -e .</code>); run <code>.venv/bin/utter-mcp --verbose</code> inside the checkout to inspect the entry point. Config shapes differ per host—see <a href="manual.html#mcp">Register MCP</a> and the <a href="https://github.com/AIpRoBuilder/Utter#quickstart" target="_blank" rel="noopener noreferrer">README Quick Start ↗</a>.</p>
             </article>
             <article class="code-card">
               <div class="code-card-intro"><span class="card-index">02 / PYTHON SDK</span><h3>Your application</h3><p><code>UtterClient</code> exposes the same protocol—compile with <code>build()</code>, inspect with <code>describe_workflow()</code>, and handle pauses with <code>run_step()</code>.</p></div>
